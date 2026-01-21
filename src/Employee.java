@@ -23,10 +23,10 @@ public class Employee extends Person {
         System.out.print("Enter age: ");
         int inputAge = sc.nextInt();
         Employee obj = new Employee(inputAge, inputName);
-        System.out.print("Employee Details:\n"
+        System.out.println("Employee Details:\n"
                 + "Name: " + obj.name + "\n"
                 + "Age: " + obj.age + "\n"
                 + "Employee ID: " + inputEmployeeID + "\n"
-                + "Salary: " + inputSalary);
+                + "Salary: " + inputSalary + "\n");
     }
 }

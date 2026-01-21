@@ -22,23 +22,23 @@ public class Account {
         System.out.println("Deposited successfully");
     }
     void withdraw(double withdrawAmount) {
-        if(netBalance > withdrawAmount) {
+        if(netBalance >= withdrawAmount) {
             netBalance -= withdrawAmount;
             System.out.println("Withdrawn successfully");
         } else {
-            System.out.println("Don't have sufficient amount to be withdrawn");
+            System.out.println("Insufficient balance.");
         }
     }
     void display() {
         System.out.println("Current Balance: " + netBalance + "\n");
     }
-    void bankFunction() {
-        Scanner sc = new Scanner(System.in);
+    void bankFunction(Scanner sc) {
         boolean isContinue = true;
         while(isContinue) {
-            System.out.println("Choose 1 to deposit the amount to the bank account\n"
-                + "Choose 2 to withdraw the amount from the bank account\n"
-                + "Choose 3 to close the bank account");
+            System.out.println("""
+                    Choose 1 to deposit the amount to the bank account
+                    Choose 2 to withdraw the amount from the bank account
+                    Choose 3 to close the bank account""");
             System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
             switch(choice) {
@@ -56,7 +56,7 @@ public class Account {
                     break;
                 case 3:
                     isContinue = false;
-                    System.out.println("The account has been closed");
+                    System.out.println("The account has been closed\n");
                     break;
                 default:
                     System.out.print("Enter valid choice\n");
@@ -65,26 +65,26 @@ public class Account {
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        Account obj = null;
         System.out.print("Open an Account in a bank with initial deposit? (yes/no): ");
         String choice = sc.next().toLowerCase();
-        Account obj;
         switch(choice) {
             case "yes":
                 System.out.print("Enter initial deposit: ");
                 double initialDeposit = sc.nextDouble();
                 obj = new Account(initialDeposit);
                 System.out.println("An account has been created in bank with initial deposit");
-                obj.display();
-                obj.bankFunction();
                 break;
             case "no":
                 obj = new Account();
                 System.out.println("An account has been created in bank without initial deposit");
-                obj.display();
-                obj.bankFunction();
                 break;
             default:
-                System.out.println("Enter valid choice");
+                System.out.println("Invalid choice. Exited \n");
+        }
+        if (obj != null) {
+            obj.display();
+            obj.bankFunction(sc);
         }
     }
 }

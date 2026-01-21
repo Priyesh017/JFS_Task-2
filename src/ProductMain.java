@@ -58,6 +58,6 @@ public class ProductMain {
             products[i] = new Product(pid, price, quantity);
         }
         highestPrice(products);
-        System.out.println("Total amount spent on all products: " +totalAmountSpent(products));
+        System.out.println("Total amount spent on all products: " +totalAmountSpent(products) + "\n");
     }
 }

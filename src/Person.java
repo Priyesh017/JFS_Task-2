@@ -23,7 +23,7 @@ public class Person {
         this.name = name;
     }
     public void display() {
-        System.out.println("The name of the person is " + name  + " whose age is " + age);
+        System.out.println("The name of the person is " + name  + " whose age is " + age + "\n");
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
